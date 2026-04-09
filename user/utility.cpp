@@ -1037,13 +1037,13 @@ std::string GetGradientUsername(std::string str, ImVec4 color1, ImVec4 color2, i
 				: float(2 * (nameLength - 1) - cycle) / float(nameLength - 1); // backward
 
 			// Convert hex1/hex2 to linear RGB [0..1]
-			float r1 = srgbToLinear(hex1[0]);
-			float g1 = srgbToLinear(hex1[1]);
-			float b1 = srgbToLinear(hex1[2]);
+			float r1 = srgbToLinear(static_cast<float>(hex1[0]));
+			float g1 = srgbToLinear(static_cast<float>(hex1[1]));
+			float b1 = srgbToLinear(static_cast<float>(hex1[2]));
 
-			float r2 = srgbToLinear(hex2[0]);
-			float g2 = srgbToLinear(hex2[1]);
-			float b2 = srgbToLinear(hex2[2]);
+			float r2 = srgbToLinear(static_cast<float>(hex2[0]));
+			float g2 = srgbToLinear(static_cast<float>(hex2[1]));
+			float b2 = srgbToLinear(static_cast<float>(hex2[2]));
 
 			// Convert to OkLAB
 			OkLAB c1 = rgbToOkLab(r1, g1, b1);
